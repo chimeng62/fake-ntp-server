@@ -1,0 +1,15 @@
+services:
+  fake-ntp-server:
+    image: ghcr.io/chimeng62/fake-ntp-server:latest
+    container_name: fake-ntp-server
+    restart: unless-stopped
+    labels:
+      com.getarcaneapp.arcane.updater: "false"
+    ports:
+      - "123:123/udp"
+      - "8085:8085"
+    environment:
+      TZ: Asia/Phnom_Penh
+      OFFSET: "-3600"
+      WEB_PORT: "8085"
+      LOG_BUFFER_SIZE: "200"
